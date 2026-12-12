@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or the dataset, please cite the paper and the Zenodo record."
 title: "Too Consistent to Be Real: code for the two-sided residual test and the paired process-network dataset"
 type: software
-version: "1.2"
+version: "1.3"
 license: MIT
 authors:
   - family-names: Singh
@@ -11,7 +11,7 @@ authors:
 repository-code: "https://github.com/erasinghr/too-consistent-ics"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24222734"
+    value: "10.5281/zenodo.24222733"
     description: "Dataset on Zenodo"
 keywords:
   - industrial control system
@@ -20,6 +20,7 @@ keywords:
   - covert attack
   - digital twin
   - network intrusion detection
+  - HAI dataset
 preferred-citation:
   type: article
   title: "Too Consistent to Be Real: A Two-Sided Residual Test for Fabricated Measurements in Industrial Control Systems, with a Paired Process-Network Dataset"

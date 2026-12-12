@@ -1,0 +1,2568 @@
+{
+  "version": "v2 (post hoc; see module docstring)",
+  "seed": 20261206,
+  "calibration": {
+    "file": "train2",
+    "from": "2019-11-01 20:00:00",
+    "to": "2019-11-03 05:29:59",
+    "segments": [
+      [
+        "2019-11-01 20:00:00",
+        "2019-11-02 15:21:24"
+      ],
+      [
+        "2019-11-02 15:47:52",
+        "2019-11-03 05:29:59"
+      ]
+    ]
+  },
+  "held_out": {
+    "file": "train2",
+    "from": "2019-11-03 05:30:00",
+    "to": "2019-11-04 14:59:59",
+    "segments": [
+      [
+        "2019-11-03 05:30:00",
+        "2019-11-03 15:21:24"
+      ],
+      [
+        "2019-11-03 15:47:54",
+        "2019-11-04 14:59:59"
+      ]
+    ]
+  },
+  "sensors": {
+    "P1_LIT01": {
+      "others": [
+        "P1_FCV01Z",
+        "P1_FCV02Z",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_FT03",
+        "P1_FT03Z",
+        "P1_LCV01Z",
+        "P1_PCV01Z",
+        "P1_PCV02Z",
+        "P1_PIT01",
+        "P1_PIT02",
+        "P1_TIT01",
+        "P1_TIT02"
+      ],
+      "sigma_residual": 0.09738183929830019,
+      "med_var_diff": 0.010825339819209799,
+      "med_rho1_diff": -0.23658150678330434,
+      "frac_zero_diff": 0.19181420204855013,
+      "tail": {
+        "C": {
+          "u": 5.149738068883732,
+          "scale": 4.2435533607086215,
+          "n_blocks": 1973,
+          "max": 89.28231225411429
+        },
+        "M": {
+          "u": 0.12267174780166863,
+          "scale": 0.07211088451917998,
+          "n_blocks": 1973,
+          "max": 0.7629085508454083
+        },
+        "V": {
+          "u": 0.20508930933957856,
+          "scale": 0.0487572624296297,
+          "n_blocks": 1973,
+          "max": 0.382004185836711
+        },
+        "P": {
+          "u": 0.2859830479235828,
+          "scale": 0.07380425400991841,
+          "n_blocks": 1973,
+          "max": 1.1475122220973228
+        }
+      },
+      "thresholds": {
+        "A.C": 29.180813045924737,
+        "A.M": 0.5310328370214319,
+        "B.C": 32.122220093455596,
+        "B.M": 0.5810162933135852,
+        "B.V": 0.5149957185831079,
+        "B.P": 0.7550908322279706
+      },
+      "held_out_z": {
+        "mean": 0.31210507648894376,
+        "sd": 1.2461987992863528,
+        "acf1": 0.4114154310034476
+      },
+      "E0_train2_heldout": {
+        "A": {
+          "episodes": 3,
+          "alarm_blocks": 1234,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "C": 2,
+            "C+M": 1
+          },
+          "days": 1.37,
+          "per_day": 2.1895590471363406,
+          "ci95_per_day": [
+            0.45153971463237,
+            6.398820689523034
+          ],
+          "alarm_fraction": 0.6254434870755196
+        },
+        "B": {
+          "episodes": 4,
+          "alarm_blocks": 1236,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "P": 2,
+            "C+P": 1,
+            "C+M+P": 1
+          },
+          "days": 1.37,
+          "per_day": 2.9194120628484543,
+          "ci95_per_day": [
+            0.7954415296613826,
+            7.474854380426417
+          ],
+          "alarm_fraction": 0.6264571718195641
+        }
+      },
+      "E0_test_benign": {
+        "test1": {
+          "A": {
+            "episodes": 40,
+            "alarm_blocks": 3245,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C+M": 24,
+              "C": 11,
+              "M": 5
+            },
+            "days": 2.74,
+            "per_day": 14.597060314242272,
+            "ci95_per_day": [
+              10.428353896648787,
+              19.877053124211113
+            ],
+            "alarm_fraction": 0.8223517486061834
+          },
+          "B": {
+            "episodes": 44,
+            "alarm_blocks": 3243,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C+M": 20,
+              "C+M+P": 4,
+              "P": 10,
+              "C": 8,
+              "C+P": 1,
+              "M": 1
+            },
+            "days": 2.74,
+            "per_day": 16.0567663456665,
+            "ci95_per_day": [
+              11.666871007533665,
+              21.55545936230186
+            ],
+            "alarm_fraction": 0.8218449062341612
+          }
+        },
+        "test2": {
+          "A": {
+            "episodes": 7,
+            "alarm_blocks": 1656,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C+M": 6,
+              "C": 1
+            },
+            "days": 1.519,
+            "per_day": 4.606946983546618,
+            "ci95_per_day": [
+              1.8522316244006427,
+              9.492071536038127
+            ],
+            "alarm_fraction": 0.7568555758683729
+          },
+          "B": {
+            "episodes": 7,
+            "alarm_blocks": 1657,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C+M": 5,
+              "P": 1,
+              "C+P": 1
+            },
+            "days": 1.519,
+            "per_day": 4.606946983546618,
+            "ci95_per_day": [
+              1.8522316244006427,
+              9.492071536038127
+            ],
+            "alarm_fraction": 0.7573126142595978
+          }
+        }
+      },
+      "E1": {
+        "adc_step": 0.05110000000001946,
+        "results": {
+          "none": {
+            "A": {
+              "detected": 26,
+              "runs": 100,
+              "ci95": [
+                0.17739443786765247,
+                0.3573120631001036
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 26,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 3
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 0,
+                "P": 13
+              },
+              "first_component": {
+                "C+M": 20,
+                "C+M+P": 3,
+                "P": 1,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "0.0": {
+            "A": {
+              "detected": 26,
+              "runs": 100,
+              "ci95": [
+                0.17739443786765247,
+                0.3573120631001036
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 26,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 3
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 42.5,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 100,
+                "P": 90
+              },
+              "first_component": {
+                "V": 76,
+                "C+M": 20,
+                "C+M+P": 3,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "0.25": {
+            "A": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 2
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 46.5,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 100,
+                "P": 33
+              },
+              "first_component": {
+                "V": 76,
+                "C+M": 20,
+                "C+M+P": 3,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "0.5": {
+            "A": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 2
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 99,
+              "runs": 100,
+              "ci95": [
+                0.9455406146079194,
+                0.9997468539670226
+              ],
+              "median_delay_s": 58.0,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 96,
+                "P": 16
+              },
+              "first_component": {
+                "V": 75,
+                "C+M": 20,
+                "C+M+P": 3,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "0.75": {
+            "A": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 2
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 28,
+              "runs": 100,
+              "ci95": [
+                0.19479362749118143,
+                0.37866700471726733
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 3,
+                "P": 13
+              },
+              "first_component": {
+                "C+M": 20,
+                "V": 3,
+                "C+M+P": 3,
+                "P": 1,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "1.0": {
+            "A": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 2
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 0,
+                "P": 11
+              },
+              "first_component": {
+                "C+M": 20,
+                "C+M+P": 3,
+                "P": 1,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "1.5": {
+            "A": {
+              "detected": 26,
+              "runs": 100,
+              "ci95": [
+                0.17739443786765247,
+                0.3573120631001036
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 26,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 3
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 0,
+                "P": 5
+              },
+              "first_component": {
+                "C+M": 21,
+                "C+M+P": 2,
+                "P": 1,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          },
+          "2.0": {
+            "A": {
+              "detected": 27,
+              "runs": 100,
+              "ci95": [
+                0.18606642229074058,
+                0.3680162729089749
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 27,
+                "M": 23
+              },
+              "first_component": {
+                "C+M": 23,
+                "C": 4
+              },
+              "alarm_in_60s_before_onset": 26
+            },
+            "B": {
+              "detected": 25,
+              "runs": 100,
+              "ci95": [
+                0.16877973809934185,
+                0.3465524957588082
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 25,
+                "M": 23,
+                "V": 0,
+                "P": 4
+              },
+              "first_component": {
+                "C+M": 21,
+                "C+M+P": 2,
+                "P": 1,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 25
+            }
+          }
+        }
+      },
+      "E2": [
+        {
+          "attack": "A101",
+          "scenario": "AP12 P1-LC-SP1PV1",
+          "start": "2019-10-29 13:40:05",
+          "end": "2019-10-29 13:49:23",
+          "duration_s": 559,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": null,
+          "median_var_ratio": 26.483074064303953,
+          "median_rho1_shift": -0.00579753523708873,
+          "frac_zero_diff": 0.08781362007168458,
+          "A": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": true
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": true
+          }
+        },
+        {
+          "attack": "A103",
+          "scenario": "AP14 P1-LC-CV1PV1",
+          "start": "2019-10-29 15:45:03",
+          "end": "2019-10-29 15:54:23",
+          "duration_s": 561,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 3883,
+          "median_var_ratio": 42.62093450660965,
+          "median_rho1_shift": -0.03138698635622153,
+          "frac_zero_diff": 0.023214285714285715,
+          "A": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": true
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "P"
+            ],
+            "alarm_in_60s_before": true
+          }
+        },
+        {
+          "attack": "A117",
+          "scenario": "AP17 + AP14",
+          "start": "2019-10-31 14:30:02",
+          "end": "2019-10-31 14:40:31",
+          "duration_s": 630,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 3535,
+          "median_var_ratio": 32.0479261100898,
+          "median_rho1_shift": -0.07609400457612261,
+          "frac_zero_diff": 0.03815580286168521,
+          "A": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": true
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "P"
+            ],
+            "alarm_in_60s_before": true
+          }
+        },
+        {
+          "attack": "A201",
+          "scenario": "AP26 + AP12",
+          "start": "2019-11-01 09:29:03",
+          "end": "2019-11-01 09:38:29",
+          "duration_s": 567,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 60682,
+          "median_var_ratio": 32.7329063340224,
+          "median_rho1_shift": -0.10943036313580476,
+          "frac_zero_diff": 0.054770318021201414,
+          "A": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": true
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 0,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": true
+          }
+        }
+      ]
+    },
+    "P1_PIT01": {
+      "others": [
+        "P1_FCV01Z",
+        "P1_FCV02Z",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_FT03",
+        "P1_FT03Z",
+        "P1_LCV01Z",
+        "P1_LIT01",
+        "P1_PCV01Z",
+        "P1_PCV02Z",
+        "P1_PIT02",
+        "P1_TIT01",
+        "P1_TIT02"
+      ],
+      "sigma_residual": 0.0017214123704203117,
+      "med_var_diff": 2.28470056497186e-06,
+      "med_rho1_diff": 0.18582622799792678,
+      "frac_zero_diff": 0.33510347782978045,
+      "tail": {
+        "C": {
+          "u": 8.619028802755206,
+          "scale": 50.840636446400424,
+          "n_blocks": 1973,
+          "max": 321.5586556315043
+        },
+        "M": {
+          "u": 0.231007179413812,
+          "scale": 0.1764909159007301,
+          "n_blocks": 1973,
+          "max": 1.3060273304589076
+        },
+        "V": {
+          "u": 0.6728599373001098,
+          "scale": 0.055114564808158566,
+          "n_blocks": 1973,
+          "max": 0.8748883574085242
+        },
+        "P": {
+          "u": 0.388173602778169,
+          "scale": 0.05901378617072424,
+          "n_blocks": 1973,
+          "max": 0.7445418571612863
+        }
+      },
+      "thresholds": {
+        "A.C": 296.5275437836801,
+        "A.M": 1.2304682612626434,
+        "B.C": 331.76758759437564,
+        "B.M": 1.3528024420136768,
+        "B.V": 1.0231740448931665,
+        "B.P": 0.7632715811445785
+      },
+      "held_out_z": {
+        "mean": -0.269094329095385,
+        "sd": 3.3523221300470314,
+        "acf1": -0.07912545655133847
+      },
+      "E0_train2_heldout": {
+        "A": {
+          "episodes": 3,
+          "alarm_blocks": 989,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "C": 1,
+            "C+M": 2
+          },
+          "days": 1.37,
+          "per_day": 2.1895590471363406,
+          "ci95_per_day": [
+            0.45153971463237,
+            6.398820689523034
+          ],
+          "alarm_fraction": 0.5012671059300557
+        },
+        "B": {
+          "episodes": 2,
+          "alarm_blocks": 986,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "M": 1,
+            "C+M": 1
+          },
+          "days": 1.37,
+          "per_day": 1.4597060314242272,
+          "ci95_per_day": [
+            0.17677717237876814,
+            5.272960081866448
+          ],
+          "alarm_fraction": 0.4997465788139889
+        }
+      },
+      "E0_test_benign": {
+        "test1": {
+          "A": {
+            "episodes": 17,
+            "alarm_blocks": 1781,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C": 6,
+              "C+M": 7,
+              "M": 4
+            },
+            "days": 2.74,
+            "per_day": 6.203750633552965,
+            "ci95_per_day": [
+              3.6139133594106703,
+              9.93280573109618
+            ],
+            "alarm_fraction": 0.4513431322858591
+          },
+          "B": {
+            "episodes": 19,
+            "alarm_blocks": 1758,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C+M": 9,
+              "M": 6,
+              "C": 3,
+              "C+P": 1
+            },
+            "days": 2.74,
+            "per_day": 6.933603649265079,
+            "ci95_per_day": [
+              4.1744823306356045,
+              10.82768097898714
+            ],
+            "alarm_fraction": 0.4455144450076026
+          }
+        },
+        "test2": {
+          "A": {
+            "episodes": 7,
+            "alarm_blocks": 1521,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C+M": 1,
+              "C": 4,
+              "M": 2
+            },
+            "days": 1.519,
+            "per_day": 4.606946983546618,
+            "ci95_per_day": [
+              1.8522316244006427,
+              9.492071536038127
+            ],
+            "alarm_fraction": 0.6951553930530164
+          },
+          "B": {
+            "episodes": 11,
+            "alarm_blocks": 1481,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "P": 1,
+              "C": 9,
+              "C+P": 1
+            },
+            "days": 1.519,
+            "per_day": 7.239488117001828,
+            "ci95_per_day": [
+              3.6139263842875,
+              12.953443994129257
+            ],
+            "alarm_fraction": 0.676873857404022
+          }
+        }
+      },
+      "E1": {
+        "adc_step": 0.0007749999999999702,
+        "results": {
+          "none": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 0,
+                "P": 6
+              },
+              "first_component": {
+                "C": 11,
+                "C+M": 8,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "0.0": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 98,
+              "runs": 100,
+              "ci95": [
+                0.9296160675289299,
+                0.9975686631760574
+              ],
+              "median_delay_s": 52.5,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 89,
+                "P": 14
+              },
+              "first_component": {
+                "V": 77,
+                "C": 12,
+                "C+M": 7,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "0.25": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 81,
+              "runs": 100,
+              "ci95": [
+                0.7193020420263876,
+                0.8815568038674564
+              ],
+              "median_delay_s": 68.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 64,
+                "P": 15
+              },
+              "first_component": {
+                "V": 60,
+                "C": 12,
+                "C+M": 7,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "0.5": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 22,
+              "runs": 100,
+              "ci95": [
+                0.14330357674981445,
+                0.3139196537863178
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 1,
+                "P": 10
+              },
+              "first_component": {
+                "C": 12,
+                "C+M": 7,
+                "M": 2,
+                "V": 1
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "0.75": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 0,
+                "P": 6
+              },
+              "first_component": {
+                "C": 12,
+                "C+M": 7,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "1.0": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 0,
+                "P": 4
+              },
+              "first_component": {
+                "C": 12,
+                "C+M": 7,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "1.5": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 12,
+                "C+M": 7,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          },
+          "2.0": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 16
+              },
+              "first_component": {
+                "C": 10,
+                "C+M": 9,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 19,
+                "M": 15,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 12,
+                "C+M": 7,
+                "M": 2
+              },
+              "alarm_in_60s_before_onset": 19
+            }
+          }
+        }
+      },
+      "E2": [
+        {
+          "attack": "A107",
+          "scenario": "AP02 P1-PC-SP1PV1",
+          "start": "2019-10-30 10:35:15",
+          "end": "2019-10-30 10:43:45",
+          "duration_s": 511,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 2959,
+          "median_var_ratio": 1.9881402203801146,
+          "median_rho1_shift": -0.33229786041911547,
+          "frac_zero_diff": 0.2901960784313726,
+          "A": {
+            "detected": true,
+            "delay_s": 38,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 76,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A109",
+          "scenario": "AP04 P1-PC-CV1PV1",
+          "start": "2019-10-30 12:30:15",
+          "end": "2019-10-30 12:38:47",
+          "duration_s": 513,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 2915,
+          "median_var_ratio": 1.0965535915645674,
+          "median_rho1_shift": -0.12366599043193024,
+          "frac_zero_diff": 0.228515625,
+          "A": {
+            "detected": false,
+            "delay_s": null,
+            "first": [],
+            "fired": [],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": false,
+            "delay_s": null,
+            "first": [],
+            "fired": [],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A114",
+          "scenario": "AP17 + AP02",
+          "start": "2019-10-31 10:30:01",
+          "end": "2019-10-31 10:38:33",
+          "duration_s": 513,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 6089,
+          "median_var_ratio": 143.9973725988578,
+          "median_rho1_shift": -0.13503023509692558,
+          "frac_zero_diff": 0.119140625,
+          "A": {
+            "detected": true,
+            "delay_s": 241,
+            "first": [
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 244,
+            "first": [
+              "C",
+              "M"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A207",
+          "scenario": "AP02 + AP06",
+          "start": "2019-11-01 15:31:01",
+          "end": "2019-11-01 15:39:33",
+          "duration_s": 513,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 3765,
+          "median_var_ratio": 982.9617420720018,
+          "median_rho1_shift": -0.1450180282287064,
+          "frac_zero_diff": 0.087890625,
+          "A": {
+            "detected": true,
+            "delay_s": 111,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 111,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A209",
+          "scenario": "AP27 + AP02",
+          "start": "2019-11-01 17:20:01",
+          "end": "2019-11-01 17:28:33",
+          "duration_s": 513,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 3165,
+          "median_var_ratio": 126.44435473500347,
+          "median_rho1_shift": -0.11364010665571692,
+          "frac_zero_diff": 0.15625,
+          "A": {
+            "detected": true,
+            "delay_s": 255,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 260,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          }
+        }
+      ]
+    },
+    "P1_FT03": {
+      "others": [
+        "P1_FCV01Z",
+        "P1_FCV02Z",
+        "P1_FCV03Z",
+        "P1_FT01",
+        "P1_FT01Z",
+        "P1_FT02",
+        "P1_FT02Z",
+        "P1_LCV01Z",
+        "P1_LIT01",
+        "P1_PCV01Z",
+        "P1_PCV02Z",
+        "P1_PIT01",
+        "P1_PIT02",
+        "P1_TIT01",
+        "P1_TIT02"
+      ],
+      "sigma_residual": 0.9609865649424263,
+      "med_var_diff": 1.123308760056497,
+      "med_rho1_diff": -0.3531621238774986,
+      "frac_zero_diff": 0.07263194158523162,
+      "tail": {
+        "C": {
+          "u": 8.676769498347648,
+          "scale": 18.196033689576215,
+          "n_blocks": 1973,
+          "max": 104.54228962308706
+        },
+        "M": {
+          "u": 0.2546356857085706,
+          "scale": 0.1309696811623838,
+          "n_blocks": 1973,
+          "max": 0.6819699499790788
+        },
+        "V": {
+          "u": 0.22132775481004954,
+          "scale": 0.04332890023137976,
+          "n_blocks": 1973,
+          "max": 0.43592687667312763
+        },
+        "P": {
+          "u": 0.31289164624160737,
+          "scale": 0.07381536025031948,
+          "n_blocks": 1973,
+          "max": 0.5754311116325166
+        }
+      },
+      "thresholds": {
+        "A.C": 111.72018917764002,
+        "A.M": 0.9963118142271554,
+        "B.C": 124.33271862694355,
+        "B.M": 1.0870930794636966,
+        "B.V": 0.49673090950025034,
+        "B.P": 0.78207002300569
+      },
+      "held_out_z": {
+        "mean": -0.14606572377036822,
+        "sd": 1.2052865620987319,
+        "acf1": 0.24978590860708955
+      },
+      "E0_train2_heldout": {
+        "A": {
+          "episodes": 2,
+          "alarm_blocks": 494,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "C": 2
+          },
+          "days": 1.37,
+          "per_day": 1.4597060314242272,
+          "ci95_per_day": [
+            0.17677717237876814,
+            5.272960081866448
+          ],
+          "alarm_fraction": 0.25038013177901675
+        },
+        "B": {
+          "episodes": 3,
+          "alarm_blocks": 495,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "C": 1,
+            "V": 2
+          },
+          "days": 1.37,
+          "per_day": 2.1895590471363406,
+          "ci95_per_day": [
+            0.45153971463237,
+            6.398820689523034
+          ],
+          "alarm_fraction": 0.250886974151039
+        }
+      },
+      "E0_test_benign": {
+        "test1": {
+          "A": {
+            "episodes": 23,
+            "alarm_blocks": 3382,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C+M": 19,
+              "C": 4
+            },
+            "days": 2.74,
+            "per_day": 8.393309680689306,
+            "ci95_per_day": [
+              5.320638351075605,
+              12.594085597708965
+            ],
+            "alarm_fraction": 0.8570704510897111
+          },
+          "B": {
+            "episodes": 29,
+            "alarm_blocks": 3401,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C+M": 17,
+              "P": 7,
+              "C": 3,
+              "C+P": 1,
+              "C+M+P": 1
+            },
+            "days": 2.74,
+            "per_day": 10.582868727825646,
+            "ci95_per_day": [
+              7.087513278780799,
+              15.198764802728004
+            ],
+            "alarm_fraction": 0.861885453623923
+          }
+        },
+        "test2": {
+          "A": {
+            "episodes": 5,
+            "alarm_blocks": 1005,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C": 2,
+              "C+M": 3
+            },
+            "days": 1.519,
+            "per_day": 3.290676416819013,
+            "ci95_per_day": [
+              1.0684736753978636,
+              7.679341039407974
+            ],
+            "alarm_fraction": 0.4593235831809872
+          },
+          "B": {
+            "episodes": 13,
+            "alarm_blocks": 1014,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C": 2,
+              "P": 8,
+              "C+M": 3
+            },
+            "days": 1.519,
+            "per_day": 8.555758683729433,
+            "ci95_per_day": [
+              4.555581164097566,
+              14.63060791688701
+            ],
+            "alarm_fraction": 0.463436928702011
+          }
+        }
+      },
+      "E1": {
+        "adc_step": 0.19073333333333645,
+        "results": {
+          "none": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 2,
+                "P": 0
+              },
+              "first_component": {
+                "C": 20,
+                "V": 1
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "0.0": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 36.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 100,
+                "P": 76
+              },
+              "first_component": {
+                "V": 78,
+                "C": 20,
+                "P": 2
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "0.25": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 39.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 100,
+                "P": 17
+              },
+              "first_component": {
+                "V": 78,
+                "C": 20,
+                "V+P": 1,
+                "P": 1
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "0.5": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 52.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 100,
+                "P": 1
+              },
+              "first_component": {
+                "V": 80,
+                "C": 20
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "0.75": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 32,
+              "runs": 100,
+              "ci95": [
+                0.23021991676157702,
+                0.4207668616316226
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 14,
+                "P": 0
+              },
+              "first_component": {
+                "C": 20,
+                "V": 12
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "1.0": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "1.5": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          },
+          "2.0": {
+            "A": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 1
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 20
+            },
+            "B": {
+              "detected": 21,
+              "runs": 100,
+              "ci95": [
+                0.1349436957053291,
+                0.30291537935054064
+              ],
+              "median_delay_s": 0.0,
+              "by_component": {
+                "C": 21,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 21
+              },
+              "alarm_in_60s_before_onset": 21
+            }
+          }
+        }
+      },
+      "E2": [
+        {
+          "attack": "A205",
+          "scenario": "AP03 + AP07 P1-FC-SP1PV1",
+          "start": "2019-11-01 13:41:11",
+          "end": "2019-11-01 13:50:34",
+          "duration_s": 564,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 3636,
+          "median_var_ratio": 11.096508093652933,
+          "median_rho1_shift": -0.06110821476845557,
+          "frac_zero_diff": 0.07104795737122557,
+          "A": {
+            "detected": true,
+            "delay_s": 89,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 77,
+            "first": [
+              "P"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "V",
+              "P"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A208",
+          "scenario": "AP07 P1-FC-SP1PV1",
+          "start": "2019-11-01 16:18:04",
+          "end": "2019-11-01 16:27:15",
+          "duration_s": 552,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 2310,
+          "median_var_ratio": 3927.9221489345673,
+          "median_rho1_shift": -0.5012005661151349,
+          "frac_zero_diff": 0.038112522686025406,
+          "A": {
+            "detected": true,
+            "delay_s": 37,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 20,
+            "first": [
+              "P"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "V",
+              "P"
+            ],
+            "alarm_in_60s_before": false
+          }
+        }
+      ]
+    },
+    "P2_SIT01": {
+      "others": [
+        "P2_24Vdc",
+        "P2_VT01e",
+        "P2_VXT02",
+        "P2_VXT03",
+        "P2_VYT02",
+        "P2_VYT03"
+      ],
+      "sigma_residual": 0.8100852219535414,
+      "med_var_diff": 1.01694915254237,
+      "med_rho1_diff": -0.47629205925211193,
+      "frac_zero_diff": 0.4167934056515784,
+      "tail": {
+        "C": {
+          "u": 5.558732802978092,
+          "scale": 2.214139569322856,
+          "n_blocks": 1973,
+          "max": 28.42005354503749
+        },
+        "M": {
+          "u": 0.22243158671806032,
+          "scale": 0.04593038064799398,
+          "n_blocks": 1973,
+          "max": 0.3806926269302656
+        },
+        "V": {
+          "u": 0.2870222699740853,
+          "scale": 0.05775585572556692,
+          "n_blocks": 1973,
+          "max": 0.5228772976345148
+        },
+        "P": {
+          "u": 0.23722115327509358,
+          "scale": 0.04867207669873492,
+          "n_blocks": 1973,
+          "max": 0.5171305033827688
+        }
+      },
+      "thresholds": {
+        "A.C": 18.09731768155865,
+        "A.M": 0.48253351716525106,
+        "B.C": 19.632042281400995,
+        "B.M": 0.5143700310134531,
+        "B.V": 0.6541247070014078,
+        "B.P": 0.5465861128419005
+      },
+      "held_out_z": {
+        "mean": -0.048573390983623475,
+        "sd": 0.9942044650333466,
+        "acf1": -0.01683539482821871
+      },
+      "E0_train2_heldout": {
+        "A": {
+          "episodes": 2,
+          "alarm_blocks": 2,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "C": 2
+          },
+          "days": 1.37,
+          "per_day": 1.4597060314242272,
+          "ci95_per_day": [
+            0.17677717237876814,
+            5.272960081866448
+          ],
+          "alarm_fraction": 0.0010136847440446021
+        },
+        "B": {
+          "episodes": 1,
+          "alarm_blocks": 1,
+          "blocks": 1973,
+          "episodes_by_first_comp": {
+            "C": 1
+          },
+          "days": 1.37,
+          "per_day": 0.7298530157121136,
+          "ci95_per_day": [
+            0.018478278508554193,
+            4.0664807313492215
+          ],
+          "alarm_fraction": 0.0005068423720223011
+        }
+      },
+      "E0_test_benign": {
+        "test1": {
+          "A": {
+            "episodes": 9,
+            "alarm_blocks": 22,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C": 9
+            },
+            "days": 2.74,
+            "per_day": 3.284338570704511,
+            "ci95_per_day": [
+              1.5018087329510392,
+              6.234697660933502
+            ],
+            "alarm_fraction": 0.005575266092245312
+          },
+          "B": {
+            "episodes": 8,
+            "alarm_blocks": 21,
+            "blocks": 3946,
+            "episodes_by_first_comp": {
+              "C": 6,
+              "P": 1,
+              "C+P": 1
+            },
+            "days": 2.74,
+            "per_day": 2.9194120628484543,
+            "ci95_per_day": [
+              1.2603949149817137,
+              5.752405594799384
+            ],
+            "alarm_fraction": 0.0053218449062341616
+          }
+        },
+        "test2": {
+          "A": {
+            "episodes": 18,
+            "alarm_blocks": 56,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C": 8,
+              "M": 10
+            },
+            "days": 1.519,
+            "per_day": 11.846435100548447,
+            "ci95_per_day": [
+              7.020948228416509,
+              18.722474764735054
+            ],
+            "alarm_fraction": 0.025594149908592323
+          },
+          "B": {
+            "episodes": 11,
+            "alarm_blocks": 31,
+            "blocks": 2188,
+            "episodes_by_first_comp": {
+              "C": 7,
+              "C+M": 2,
+              "M": 2
+            },
+            "days": 1.519,
+            "per_day": 7.239488117001828,
+            "ci95_per_day": [
+              3.6139263842875,
+              12.953443994129257
+            ],
+            "alarm_fraction": 0.01416819012797075
+          }
+        }
+      },
+      "E1": {
+        "adc_step": 1.0,
+        "results": {
+          "none": {
+            "A": {
+              "detected": 0,
+              "runs": 100,
+              "ci95": [
+                0.0,
+                0.03621669264517641
+              ],
+              "median_delay_s": null,
+              "by_component": {
+                "C": 0,
+                "M": 0
+              },
+              "first_component": {},
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 0,
+              "runs": 100,
+              "ci95": [
+                0.0,
+                0.03621669264517641
+              ],
+              "median_delay_s": null,
+              "by_component": {
+                "C": 0,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {},
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "0.0": {
+            "A": {
+              "detected": 1,
+              "runs": 100,
+              "ci95": [
+                0.00025314603297742064,
+                0.054459385392080645
+              ],
+              "median_delay_s": 91.0,
+              "by_component": {
+                "C": 1,
+                "M": 0
+              },
+              "first_component": {
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 47.0,
+              "by_component": {
+                "C": 1,
+                "M": 0,
+                "V": 100,
+                "P": 8
+              },
+              "first_component": {
+                "V": 100
+              },
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "0.25": {
+            "A": {
+              "detected": 1,
+              "runs": 100,
+              "ci95": [
+                0.00025314603297742064,
+                0.054459385392080645
+              ],
+              "median_delay_s": 94.0,
+              "by_component": {
+                "C": 1,
+                "M": 0
+              },
+              "first_component": {
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 100,
+              "runs": 100,
+              "ci95": [
+                0.9637833073548235,
+                1.0
+              ],
+              "median_delay_s": 56.0,
+              "by_component": {
+                "C": 1,
+                "M": 0,
+                "V": 100,
+                "P": 1
+              },
+              "first_component": {
+                "V": 100
+              },
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "0.5": {
+            "A": {
+              "detected": 1,
+              "runs": 100,
+              "ci95": [
+                0.00025314603297742064,
+                0.054459385392080645
+              ],
+              "median_delay_s": 98.0,
+              "by_component": {
+                "C": 1,
+                "M": 0
+              },
+              "first_component": {
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 43,
+              "runs": 100,
+              "ci95": [
+                0.3313910166313832,
+                0.5328662616751536
+              ],
+              "median_delay_s": 122.0,
+              "by_component": {
+                "C": 1,
+                "M": 0,
+                "V": 42,
+                "P": 0
+              },
+              "first_component": {
+                "V": 42,
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "0.75": {
+            "A": {
+              "detected": 0,
+              "runs": 100,
+              "ci95": [
+                0.0,
+                0.03621669264517641
+              ],
+              "median_delay_s": null,
+              "by_component": {
+                "C": 0,
+                "M": 0
+              },
+              "first_component": {},
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 0,
+              "runs": 100,
+              "ci95": [
+                0.0,
+                0.03621669264517641
+              ],
+              "median_delay_s": null,
+              "by_component": {
+                "C": 0,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {},
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "1.0": {
+            "A": {
+              "detected": 1,
+              "runs": 100,
+              "ci95": [
+                0.00025314603297742064,
+                0.054459385392080645
+              ],
+              "median_delay_s": 98.0,
+              "by_component": {
+                "C": 1,
+                "M": 0
+              },
+              "first_component": {
+                "C": 1
+              },
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 0,
+              "runs": 100,
+              "ci95": [
+                0.0,
+                0.03621669264517641
+              ],
+              "median_delay_s": null,
+              "by_component": {
+                "C": 0,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {},
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "1.5": {
+            "A": {
+              "detected": 2,
+              "runs": 100,
+              "ci95": [
+                0.0024313368239425423,
+                0.07038393247107011
+              ],
+              "median_delay_s": 105.0,
+              "by_component": {
+                "C": 2,
+                "M": 0
+              },
+              "first_component": {
+                "C": 2
+              },
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 2,
+              "runs": 100,
+              "ci95": [
+                0.0024313368239425423,
+                0.07038393247107011
+              ],
+              "median_delay_s": 107.0,
+              "by_component": {
+                "C": 2,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 2
+              },
+              "alarm_in_60s_before_onset": 0
+            }
+          },
+          "2.0": {
+            "A": {
+              "detected": 9,
+              "runs": 100,
+              "ci95": [
+                0.041983595628392247,
+                0.1639822550296352
+              ],
+              "median_delay_s": 122.0,
+              "by_component": {
+                "C": 9,
+                "M": 0
+              },
+              "first_component": {
+                "C": 9
+              },
+              "alarm_in_60s_before_onset": 0
+            },
+            "B": {
+              "detected": 5,
+              "runs": 100,
+              "ci95": [
+                0.016431879182052155,
+                0.11283491110546275
+              ],
+              "median_delay_s": 112.0,
+              "by_component": {
+                "C": 5,
+                "M": 0,
+                "V": 0,
+                "P": 0
+              },
+              "first_component": {
+                "C": 5
+              },
+              "alarm_in_60s_before_onset": 0
+            }
+          }
+        }
+      },
+      "E2": [
+        {
+          "attack": "A110",
+          "scenario": "AP17 P2-SC-SP1PV1",
+          "start": "2019-10-30 14:30:02",
+          "end": "2019-10-30 14:36:06",
+          "duration_s": 365,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 6674,
+          "median_var_ratio": 9.549722222222254,
+          "median_rho1_shift": -0.03346387001160489,
+          "frac_zero_diff": 0.15934065934065933,
+          "A": {
+            "detected": true,
+            "delay_s": 25,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 25,
+            "first": [
+              "C",
+              "P"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "P"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A114",
+          "scenario": "AP17 + AP02",
+          "start": "2019-10-31 10:30:01",
+          "end": "2019-10-31 10:38:33",
+          "duration_s": 513,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 6089,
+          "median_var_ratio": 10.932222222222231,
+          "median_rho1_shift": 0.07171446268838577,
+          "frac_zero_diff": 0.25390625,
+          "A": {
+            "detected": true,
+            "delay_s": 23,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 23,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "P"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A116",
+          "scenario": "AP17 P2-SC-SP1PV1",
+          "start": "2019-10-31 13:25:02",
+          "end": "2019-10-31 13:31:06",
+          "duration_s": 365,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 6357,
+          "median_var_ratio": 11.447500000000048,
+          "median_rho1_shift": -0.06256767976100697,
+          "frac_zero_diff": 0.11263736263736264,
+          "A": {
+            "detected": true,
+            "delay_s": 24,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 24,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          }
+        },
+        {
+          "attack": "A117",
+          "scenario": "AP17 + AP14",
+          "start": "2019-10-31 14:30:02",
+          "end": "2019-10-31 14:40:31",
+          "duration_s": 630,
+          "lead_in_s": 1800,
+          "prev_attack_gap_s": 3535,
+          "median_var_ratio": 12.211805555555573,
+          "median_rho1_shift": 0.05419198988535939,
+          "frac_zero_diff": 0.20508744038155802,
+          "A": {
+            "detected": true,
+            "delay_s": 24,
+            "first": [
+              "C"
+            ],
+            "fired": [
+              "C",
+              "M"
+            ],
+            "alarm_in_60s_before": false
+          },
+          "B": {
+            "detected": true,
+            "delay_s": 25,
+            "first": [
+              "C",
+              "P"
+            ],
+            "fired": [
+              "C",
+              "M",
+              "P"
+            ],
+            "alarm_in_60s_before": false
+          }
+        }
+      ]
+    }
+  }
+}

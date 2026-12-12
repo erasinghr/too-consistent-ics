@@ -8,6 +8,10 @@ which components separate them, by how much, and in which direction a drift goes
 Read-only: it reuses phase2_net_arm.py and changes nothing.
 
     python scripts/phase2_net_arm_blocks.py data/raw/pcap_benign_ctrl/*.pcap data/raw/pcap_attack/*.pcap
+
+Phase 4 captures (LINUX_SLL2 on `any`): add --keep-ifaces lo,br-cps-plc; each capture's
+interface map is read from ip_link_start.txt in its own folder unless --ifmap is given;
+--drop-clock-steps leaves request gaps and latencies that span a wall-clock step out.
 """
 from __future__ import annotations
 
@@ -20,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from phase2_net_arm import BLOCK, BUDGETED, block_stats, extract, steady_window  # noqa: E402
+from phase2_net_arm import BLOCK, BUDGETED, block_stats, extract, iface_filter, steady_window  # noqa: E402
 
 
 def iso(t: float) -> str:
@@ -32,7 +36,15 @@ def main() -> None:
     ap.add_argument("pcaps", nargs="+", type=Path)
     ap.add_argument("--calibration", default="reports/phase2_net_arm_calibration.json")
     ap.add_argument("--out", default="reports/phase2_net_arm_blocks.json")
+    ap.add_argument("--keep-ifaces", default=None,
+                    help="Phase 4: comma list of interfaces to keep (LINUX_SLL2 captures), e.g. lo,br-cps-plc")
+    ap.add_argument("--ifmap", default=None,
+                    help="`ip -o link` output for all captures (default: ip_link_start.txt beside each capture)")
+    ap.add_argument("--drop-clock-steps", action="store_true",
+                    help="Phase 4: leave request gaps and latencies that span a wall-clock step out of the blocks")
     a = ap.parse_args()
+    if a.keep_ifaces and a.out == ap.get_default("out"):
+        ap.error("with --keep-ifaces pass --out: the default is the committed Phase 2 report")
 
     cal = json.loads(Path(a.calibration).read_text())
     fits = cal["fits"]
@@ -48,9 +60,14 @@ def main() -> None:
     for p in a.pcaps:
         print(f"\n== {p.name}")
         try:
-            ex = extract(p)
+            keep, keep_desc = iface_filter(a.keep_ifaces, p, a.ifmap)
+            if keep_desc:
+                print(f"   interface filter: keeping {keep_desc['indices']} (map {keep_desc['ifmap']})")
+            ex = extract(p, keep)
             ss0, ss1 = steady_window(ex)
-            bs = block_stats(ex, ss0, ss1)
+            bs = block_stats(ex, ss0, ss1, a.drop_clock_steps)
+            print(f"   clock steps: {len(ex['clock_steps'])}, stepped back {sum(c - b for c, b in ex['clock_steps']):.2f} s"
+                  + (" (gaps spanning them left out)" if a.drop_clock_steps else ""))
         except (SystemExit, Exception) as e:          # an aborted or proxy-only capture
             print(f"   skipped: {e}")
             continue
@@ -61,7 +78,8 @@ def main() -> None:
         print(f"   steady state {iso(ss0)} -> {iso(ss1)}  ({nb} blocks)")
         print(f"   {'component':<9} {'median':>9} {'shift':>8} {'shift z':>8} {'min|z|':>7} {'max|z|':>7} "
               f"{'tau':>6} {'alarmed':>8}")
-        cap = {"steady_state": [iso(ss0), iso(ss1)], "n_blocks": nb, "components": {}}
+        cap = {"steady_state": [iso(ss0), iso(ss1)], "n_blocks": nb, "iface_filter": keep_desc,
+               "clock_steps": len(ex["clock_steps"]), "drop_clock_steps": a.drop_clock_steps, "components": {}}
         rows = []
         for (role, st), k in zip(BUDGETED, comps):
             f = fits[k]

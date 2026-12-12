@@ -40,6 +40,22 @@ plc.gap / plc.jit needs recalibration.
 
     python scripts/phase2_net_arm.py data/raw/pcap/benign_20260902T005748Z.pcap --calibrate
     python scripts/phase2_net_arm.py data/raw/pcap/<attack run>.pcap --score     # step 2.4
+
+Phase 4 (Docker Engine): tcpdump on `any` sees every PLC <-> twin packet twice (veth and
+bridge), so a capture taken with -y LINUX_SLL2 is read through one vantage point per
+connection: --keep-ifaces lo,br-cps-plc. The interface indices come from the session's
+`ip -o link` sidecar (--ifmap; default <pcap folder>/ip_link_start.txt). Off by default,
+so the Phase 2 results reproduce unchanged.
+
+    python scripts/phase2_net_arm.py <session>/capture.pcap --calibrate \
+           --keep-ifaces lo,br-cps-plc --drop-clock-steps --out reports/<name>.json
+
+Clock steps (Phase 4, 8 Dec 2026): in S0 the WSL wall clock was stepped back every ~32 s
+by systemd-timesyncd (0.4-1.1 s each), and each step turned one request gap negative, which
+biased plc.gap (the block mean) by about 2 ms. extract() finds steps as backward jumps of
+more than 50 ms between consecutive packets in capture order, and marks every request gap
+and latency that spans one; --drop-clock-steps leaves those out of the block statistics.
+Off by default, so the Phase 2 results reproduce unchanged.
 """
 from __future__ import annotations
 
@@ -47,6 +63,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import struct
 import subprocess
 import sys
@@ -59,6 +76,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from phase2_pcap_inventory import link_payload, mqtt_packets, parse_ip, read_pcap  # noqa: E402
 
+STEP_MIN = 0.05                  # s; a backward jump larger than this between consecutive packets is a clock step
 BLOCK = 60
 MODBUS_PORTS = {502, 5020}
 MQTT_PORTS = {1883}
@@ -75,13 +93,21 @@ ZERO_COST = ("SYN", "END", "WL", "EXC", "UNM")
 
 
 # ---------------------------------------------------------------- extraction
-def extract(path: Path) -> dict:
+def extract(path: Path, keep_ifindex: set | None = None) -> dict:
     """One pass over a capture: per-connection Modbus requests/latencies, MQTT activity,
-    and TCP lifecycle events."""
+    and TCP lifecycle events. keep_ifindex (LINUX_SLL2 captures only): keep packets seen on
+    these interface indices and drop the rest (Phase 4); None keeps every packet (Phase 2)."""
     gen = read_pcap(path)
-    next(gen)
+    _, linktype, _ = next(gen)
+    if keep_ifindex is not None and linktype != 276:
+        raise SystemExit(f"--keep-ifaces needs a LINUX_SLL2 capture (tcpdump -i any -y LINUX_SLL2); "
+                         f"{path} has link type {linktype}")
+    ifcount = Counter()                               # packets per interface index (SLL2 only)
+    kept = 0
     t0 = None
+    prev_ts, epoch, steps = None, 0, []               # clock steps: backward jumps in capture order
     conns = defaultdict(lambda: {"fc": Counter(), "req_t": defaultdict(list), "lat": defaultdict(list),
+                                 "req_e": defaultdict(list), "lat_x": defaultdict(list),
                                  "lat_t": defaultdict(list), "reqs": Counter(), "key_t": {}, "pending": {},
                                  "unmatched_t": [], "exc_t": [], "first": None, "last": None})
     mqtt = defaultdict(Counter)
@@ -93,6 +119,16 @@ def extract(path: Path) -> dict:
             print(f"    {n / 1e6:.0f} M packets ...", flush=True)
         if t0 is None:
             t0 = ts
+        if prev_ts is not None and ts < prev_ts - STEP_MIN:
+            steps.append((prev_ts, ts))
+            epoch += 1
+        prev_ts = ts
+        if lt == 276 and len(fr) >= 8:
+            ifx = struct.unpack("!I", fr[4:8])[0]
+            ifcount[ifx] += 1
+            if keep_ifindex is not None and ifx not in keep_ifindex:
+                continue
+        kept += 1
         lp = link_payload(lt, fr)
         if lp is None:
             continue
@@ -132,7 +168,8 @@ def extract(path: Path) -> dict:
                     c["reqs"][key] += 1
                     c["key_t"].setdefault(key, ts)              # first time this request shape was seen
                     c["req_t"][fc].append(ts)
-                    c["pending"][tid] = (ts, fc)
+                    c["req_e"][fc].append(epoch)
+                    c["pending"][tid] = (ts, fc, epoch)
                     if len(c["pending"]) > 50_000:
                         c["pending"] = {k: v for k, v in c["pending"].items() if ts - v[0] < 10}
                 else:
@@ -144,6 +181,7 @@ def extract(path: Path) -> dict:
                     else:
                         c["lat"][req[1]].append(ts - req[0])
                         c["lat_t"][req[1]].append(ts)
+                        c["lat_x"][req[1]].append(req[2] != epoch)      # a clock step between request and response
                 c["fc"][fc] += 1
                 off += 6 + length
         elif server_side in MQTT_PORTS:
@@ -168,8 +206,38 @@ def extract(path: Path) -> dict:
     # requests never answered (still pending at the end, older than 10 s)
     for c in conns.values():
         if c["last"] is not None:
-            c["unmatched_t"] += [t for (t, _f) in c["pending"].values() if c["last"] - t > 10]
-    return {"t0": t0, "packets": n, "conns": conns, "mqtt": mqtt, "roles": roles, "tcp_events": tcp_events}
+            c["unmatched_t"] += [v[0] for v in c["pending"].values() if c["last"] - v[0] > 10]
+    return {"t0": t0, "packets": n, "packets_kept": kept, "if_packets": dict(ifcount),
+            "keep_ifindex": sorted(keep_ifindex) if keep_ifindex is not None else None,
+            "clock_steps": steps,
+            "conns": conns, "mqtt": mqtt, "roles": roles, "tcp_events": tcp_events}
+
+
+def load_ifmap(path: Path) -> dict:
+    """Interface name -> index from `ip -o link` output (a session's ip_link_start.txt)."""
+    out = {}
+    for line in Path(path).read_text().splitlines():
+        m = re.match(r"(\d+):\s+([^:@\s]+)", line)
+        if m:
+            out[m.group(2)] = int(m.group(1))
+    return out
+
+
+def iface_filter(names: str | None, pcap: Path, ifmap: str | None = None):
+    """(set of interface indices, description) for --keep-ifaces; (None, None) when off."""
+    if not names:
+        return None, None
+    mp_path = Path(ifmap) if ifmap else Path(pcap).parent / "ip_link_start.txt"
+    if not mp_path.exists():
+        raise SystemExit(f"--keep-ifaces: interface map {mp_path} not found (pass --ifmap)")
+    mp = load_ifmap(mp_path)
+    want = [w.strip() for w in names.split(",") if w.strip()]
+    missing = [w for w in want if w not in mp]
+    if missing:
+        raise SystemExit(f"--keep-ifaces: {missing} not in {mp_path} (has {sorted(mp)})")
+    desc = {"keep": want, "indices": {w: mp[w] for w in want}, "ifmap": str(mp_path),
+            "ifmap_sha256": hashlib.sha256(mp_path.read_bytes()).hexdigest()}
+    return {mp[w] for w in want}, desc
 
 
 def main_conn(ex: dict, role: str):
@@ -196,10 +264,11 @@ def steady_window(ex: dict) -> tuple[float, float]:
 
 
 # ---------------------------------------------------------------- block statistics
-def block_stats(ex: dict, t_start: float, t_end: float) -> dict:
-    """Per-role arrays over 60 s blocks in [t_start, t_end): lat (ms), gap (ms), jit (ms)."""
+def block_stats(ex: dict, t_start: float, t_end: float, drop_steps: bool = False) -> dict:
+    """Per-role arrays over 60 s blocks in [t_start, t_end): lat (ms), gap (ms), jit (ms).
+    drop_steps: leave out request gaps and latencies that span a clock step (Phase 4)."""
     nb = int((t_end - t_start) // BLOCK)
-    out = {"t_start": t_start, "n_blocks": nb}
+    out = {"t_start": t_start, "n_blocks": nb, "drop_steps": drop_steps}
     for role in ROLES:
         c = ex["conns"][main_conn(ex, role)]
         rt = np.asarray(c["req_t"][4])
@@ -207,6 +276,15 @@ def block_stats(ex: dict, t_start: float, t_end: float) -> dict:
         lv = np.asarray(c["lat"][4]) * 1000.0
         gaps = np.diff(rt) * 1000.0
         gt = rt[1:]
+        n_drop_g = n_drop_l = 0
+        if drop_steps:
+            re = np.asarray(c["req_e"][4])
+            ok = re[1:] == re[:-1]
+            n_drop_g = int((~ok).sum())
+            gaps, gt = gaps[ok], gt[ok]
+            lx = np.asarray(c["lat_x"][4], bool)
+            n_drop_l = int(lx.sum())
+            lv, lt_ = lv[~lx], lt_[~lx]
         lat = np.full(nb, np.nan)
         gap = np.full(nb, np.nan)
         jit = np.full(nb, np.nan)
@@ -227,7 +305,8 @@ def block_stats(ex: dict, t_start: float, t_end: float) -> dict:
                 lat[b] = np.median(x)
                 gap[b] = g.mean()
                 jit[b] = np.quantile(g, 0.9) - np.quantile(g, 0.1)
-        out[role] = {"lat": lat, "gap": gap, "jit": jit, "expected_per_block": expected}
+        out[role] = {"lat": lat, "gap": gap, "jit": jit, "expected_per_block": expected,
+                     "dropped_gaps": n_drop_g, "dropped_latencies": n_drop_l}
     return out
 
 
@@ -316,15 +395,18 @@ def score(bs: dict, fits: dict, zc: list, t_start: float, nb: int):
 
 
 # ---------------------------------------------------------------- scoring a new capture
-def score_capture(path: Path, cal_path: Path) -> None:
+def score_capture(path: Path, cal_path: Path, keep: set | None = None, keep_desc: dict | None = None,
+                  drop_steps: bool = False) -> None:
     """Apply a saved Arm N calibration to another capture (e.g. a live attack run, step 2.4)."""
     cal = json.loads(cal_path.read_text())
     iso = lambda t: datetime.fromtimestamp(t, timezone.utc).isoformat(timespec="seconds")
     print(f"scoring {path} with {cal_path} (calibrated on {cal['pcap']}) ...", flush=True)
-    ex = extract(path)
+    if keep_desc:
+        print(f"interface filter: keeping {keep_desc['indices']} (map {keep_desc['ifmap']})")
+    ex = extract(path, keep)
     print("roles: " + "; ".join(f"{r}: {', '.join(v)}" for r, v in ex["roles"].items()))
     ss0, ss1 = steady_window(ex)
-    bs = block_stats(ex, ss0, ss1)
+    bs = block_stats(ex, ss0, ss1, drop_steps)
     zc = zero_cost_events(ex, ss0, ss1, cal["whitelist"])
     al, arm = score(bs, cal["fits"], zc, ss0, bs["n_blocks"])
     print(f"steady state {iso(ss0)} -> {iso(ss1)} ({bs['n_blocks']} blocks)")
@@ -339,7 +421,10 @@ def score_capture(path: Path, cal_path: Path) -> None:
     out = Path("reports") / f"phase2_net_arm_score_{path.stem}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
-        "pcap": str(path), "calibration": str(cal_path), "steady_state": [iso(ss0), iso(ss1)],
+        "pcap": str(path), "calibration": str(cal_path), "iface_filter": keep_desc,
+        "clock_steps": {"count": len(ex["clock_steps"]), "stepped_back_s": round(sum(t1 - t2 for t1, t2 in ex["clock_steps"]), 3),
+                        "dropped": drop_steps},
+        "steady_state": [iso(ss0), iso(ss1)],
         "episodes": episodes(arm),
         "alarm_blocks": [iso(ss0 + BLOCK * i) for i in np.flatnonzero(arm)],
         "by_component": {k: {"episodes": episodes(v),
@@ -366,15 +451,26 @@ def main() -> None:
     ap.add_argument("--calibration", default="reports/phase2_net_arm_calibration.json")
     ap.add_argument("--far-per-day", type=float, default=1.0)
     ap.add_argument("--out", default="reports/phase2_net_arm_calibration.json")
+    ap.add_argument("--keep-ifaces", default=None,
+                    help="Phase 4: comma list of interfaces to keep (LINUX_SLL2 captures), e.g. lo,br-cps-plc")
+    ap.add_argument("--ifmap", default=None,
+                    help="`ip -o link` output naming the interface indices (default <pcap folder>/ip_link_start.txt)")
+    ap.add_argument("--drop-clock-steps", action="store_true",
+                    help="Phase 4: leave request gaps and latencies that span a wall-clock step out of the blocks")
     a = ap.parse_args()
     if a.calibrate == a.score:
         ap.error("pass exactly one of --calibrate or --score")
+    if a.keep_ifaces and a.calibrate and a.out == ap.get_default("out"):
+        ap.error("with --keep-ifaces pass --out: the default is the committed Phase 2 calibration")
     path = Path(a.pcap)
+    keep, keep_desc = iface_filter(a.keep_ifaces, path, a.ifmap)
     if a.score:
-        return score_capture(path, Path(a.calibration))
+        return score_capture(path, Path(a.calibration), keep, keep_desc, a.drop_clock_steps)
     t_run = datetime.now()
     print(f"reading {path} ({path.stat().st_size / 1e6:.0f} MB) ...", flush=True)
-    ex = extract(path)
+    if keep_desc:
+        print(f"interface filter: keeping {keep_desc['indices']} (map {keep_desc['ifmap']})")
+    ex = extract(path, keep)
     print(f"    {ex['packets']:,} packets in {(datetime.now() - t_run).total_seconds():.0f} s")
     print("roles: " + "; ".join(f"{r}: {', '.join(v)}" for r, v in ex["roles"].items()))
 
@@ -386,8 +482,11 @@ def main() -> None:
 
     wl = learn_whitelist(ex, mid)
     print(f"whitelist learned on the calibration half (fc, start, qty, unit): {wl}")
-    bs_cal = block_stats(ex, ss0, mid)
-    bs_hold = block_stats(ex, mid, ss1)
+    nst = len(ex["clock_steps"])
+    print(f"clock steps (backward jumps > {STEP_MIN * 1000:.0f} ms): {nst}, stepped back "
+          f"{sum(t1 - t2 for t1, t2 in ex['clock_steps']):.2f} s; {'left out of' if a.drop_clock_steps else 'kept in'} the blocks")
+    bs_cal = block_stats(ex, ss0, mid, a.drop_clock_steps)
+    bs_hold = block_stats(ex, mid, ss1, a.drop_clock_steps)
     share = 1.0 / len(BUDGETED)
     p_block = share * a.far_per_day / 1440.0
     fits = {}
@@ -429,6 +528,9 @@ def main() -> None:
         "step": "phase2 2.3b network-only arm (Arm N)",
         "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_head": head, "pcap": str(path), "pcap_md5": md5(path),
+        "iface_filter": keep_desc, "packets": ex["packets"], "packets_kept": ex["packets_kept"],
+        "clock_steps": {"count": nst, "stepped_back_s": round(sum(t1 - t2 for t1, t2 in ex["clock_steps"]), 3),
+                        "dropped": a.drop_clock_steps},
         "roles": ex["roles"], "steady_state": [iso(ss0), iso(ss1)], "split": iso(mid),
         "params": {"far_per_day": a.far_per_day, "block_s": BLOCK, "share": share, "p_block": p_block,
                    "tail": "exponential fitted to top 10 % of calibration |z|"},
